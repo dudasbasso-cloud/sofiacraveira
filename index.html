@@ -227,13 +227,12 @@ button{touch-action:manipulation}
   .tile:hover{transform:translateY(-6px);box-shadow:0 24px 44px -18px rgba(90,20,50,.6)}
   .tile .tt{font-size:32px}
   .quote{font-size:28px;margin-top:30px}
-  #resumoBox,#qaBox{columns:2;column-gap:22px}
-  #resumoBox .md,#qaBox .qa{break-inside:avoid;margin-top:0;display:inline-block;width:100%}
-  #resumoBox .md:first-child{column-span:all;display:block}
-  #qaBox .tips,#qaBox h2.sec{column-span:all;display:block}
-  #qaBox .qa{margin:0 0 14px}
-  #list{columns:3;column-gap:20px}
-  #list .topic{break-inside:avoid;display:inline-block;width:100%;margin:0 0 20px}
+  #resumoBox,#qaBox{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;align-items:start}
+  #resumoBox .md,#qaBox .qa{margin:0}
+  #resumoBox .md:first-child,#qaBox .tips,#qaBox h2.sec{grid-column:1/-1;margin:6px 0 0}
+  #list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+  #list .topic{margin:0}
+  #list .empty{grid-column:1/-1}
   #v-cartoes>#cardsBox,#v-teste>#quizBox{max-width:620px;margin:0 auto}
   .flip{height:320px}
   .face .word{font-size:36px}
