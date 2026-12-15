@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fde8ee">
+<title>Espanhol, vamos lá!</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff7f9; --card:#ffffff; --ink:#3d2b36; --muted:#8c7482; --line:#f4dde5;
+  --pink:#f6b3c6; --pink-d:#d76a8e; --rose:#fde8ee; --lilac:#e7ddfb; --lilac-d:#8f74d6;
+  --ok:#e3f5ec; --ok-d:#3f9b72; --bad:#fde4e4; --bad-d:#cf5b5b;
+  --shadow:0 6px 20px rgba(215,106,142,.12);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  background:linear-gradient(180deg,#fde8ee 0%,#fff7f9 220px,#fff7f9 100%);
+  color:var(--ink);font:16px/1.45 Nunito,system-ui,-apple-system,sans-serif;
+  min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+header{padding:22px 0 6px}
+.hello{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:30px;margin:0;color:var(--pink-d)}
+.sub{margin:2px 0 12px;color:var(--muted);font-weight:600}
+.count{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;box-shadow:var(--shadow)}
+.count b{color:var(--pink-d)}
+h2.sec{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 10px}
+
+/* chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--pink-d);border-color:var(--pink-d);color:#fff}
+
+.tools{display:flex;gap:8px;margin:8px 0 4px}
+input[type=search]{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px 14px;font:inherit;color:var(--ink);outline:none}
+input[type=search]:focus{border-color:var(--pink)}
+.btn{border:0;border-radius:14px;padding:11px 16px;font:inherit;font-weight:800;cursor:pointer;background:var(--rose);color:var(--pink-d)}
+.btn.main{background:var(--pink-d);color:#fff;box-shadow:var(--shadow)}
+.btn.lilac{background:var(--lilac);color:var(--lilac-d)}
+.btn.full{width:100%;padding:15px;font-size:17px}
+.btn:active{transform:scale(.98)}
+
+/* list */
+.topic{background:var(--card);border:1px solid var(--line);border-radius:20px;margin:14px 0;overflow:hidden;box-shadow:var(--shadow)}
+.topic h3{margin:0;padding:13px 16px;font-size:17px;background:linear-gradient(90deg,var(--rose),var(--lilac))}
+.topic ul{list-style:none;margin:0;padding:0}
+.topic li{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 16px;border-top:1px solid var(--line);cursor:pointer}
+.topic li .es{font-weight:800}
+.topic li .pt{color:var(--muted)}
+body.quiz-me .topic li .pt{color:transparent;background:var(--rose);border-radius:8px}
+body.quiz-me .topic li.show .pt{color:var(--muted);background:none}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+
+/* cards */
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--lilac-d));width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;font-weight:700}
+.card-area{perspective:1000px;margin:14px 0}
+.flip{position:relative;height:250px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.flip.turned{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;box-shadow:var(--shadow)}
+.front{background:var(--card);border:1px solid var(--line)}
+.back{background:linear-gradient(135deg,var(--rose),var(--lilac));transform:rotateY(180deg)}
+.face .word{font-size:27px;font-weight:800;line-height:1.25}
+.face small{color:var(--muted);font-weight:700;margin-top:12px;font-size:13px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn.no{background:var(--bad);color:var(--bad-d)}
+.btn.yes{background:var(--ok);color:var(--ok-d)}
+.done{text-align:center;background:var(--card);border-radius:26px;padding:30px 20px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.done .big{font-size:44px}
+.switch{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:700;font-size:14px;margin:8px 0}
+.switch input{width:18px;height:18px;accent-color:var(--pink-d)}
+
+/* quiz */
+.q{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px 18px;box-shadow:var(--shadow);margin:14px 0}
+.q .ask{color:var(--muted);font-weight:700;font-size:14px}
+.q .word{font-size:25px;font-weight:800;margin:6px 0 16px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:13px 15px;margin:8px 0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+.opt.right{background:var(--ok);border-color:var(--ok-d);color:var(--ok-d)}
+.opt.wrong{background:var(--bad);border-color:var(--bad-d);color:var(--bad-d)}
+.opt:disabled{cursor:default}
+.miss{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 0;margin:12px 0;text-align:left}
+.miss div{padding:9px 16px;border-top:1px solid var(--line)}
+.miss div:first-child{border-top:0}
+.miss b{display:block}
+.miss span{color:var(--muted)}
+
+/* resumo */
+.md{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px 16px 14px;margin:14px 0;box-shadow:var(--shadow);overflow:hidden}
+.md h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--pink-d);font-size:24px;margin:14px 0 6px}
+.md h2{font-size:18px;margin:4px -16px 8px;padding:12px 16px;background:linear-gradient(90deg,var(--rose),var(--lilac))}
+.md h3{font-size:15px;color:var(--lilac-d);margin:16px 0 6px}
+.md p,.md li{margin:6px 0}
+.md ul{padding-left:20px;margin:6px 0}
+.md hr{display:none}
+.md table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.md th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:6px 6px}
+.md td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+.md td:first-child{font-weight:800}
+.md b{color:var(--pink-d)}
+.jump{width:100%;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px 14px;font:inherit;font-weight:700;color:var(--ink);margin:4px 0}
+
+/* perguntas */
+.tips{background:linear-gradient(135deg,var(--rose),var(--lilac));border-radius:22px;padding:14px 16px;margin:14px 0}
+.tips h3{margin:2px 0 8px}
+.tips ul{padding-left:18px;margin:0}
+.tips li{margin:6px 0}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:10px 0;padding:13px 15px;cursor:pointer;box-shadow:0 3px 10px rgba(215,106,142,.07)}
+.qa .n{color:var(--pink-d);font-weight:800;margin-right:4px}
+.qa .qt{font-weight:700}
+.qa .ans{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);color:var(--ink)}
+.qa.open .ans{display:block}
+.qa .hint{display:block;margin-top:6px;color:var(--muted);font-size:13px;font-weight:700}
+.qa.open .hint{display:none}
+.qa b{color:var(--ok-d)}
+
+/* nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:10}
+nav.tabs .in{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:100%;max-width:560px}
+nav.tabs button{border:0;background:none;font:inherit;font-weight:800;font-size:12px;color:var(--muted);padding:6px 4px;border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button .ic{font-size:21px}
+nav.tabs button.on{background:var(--rose);color:var(--pink-d)}
+.view{display:none}
+.view.on{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="hello">¡Hola, guapa!</p>
+    <p class="sub">Vocabulário de espanhol, tudo num sítio só.</p>
+    <span class="count" id="count">🌷 <span id="countTxt">Vais arrasar no teste</span></span>
+  </header>
+
+  <!-- RESUMO -->
+  <section class="view on" id="v-resumo">
+    <h2 class="sec">Resumo da matéria</h2>
+    <select class="jump" id="jump" aria-label="Ir para o tema"></select>
+    <div id="resumoBox"></div>
+  </section>
+
+  <!-- PERGUNTAS -->
+  <section class="view" id="v-perguntas">
+    <h2 class="sec">Perguntas prováveis: toca para ver a resposta</h2>
+    <div class="chips" id="chipsQa"></div>
+    <div id="qaBox"></div>
+  </section>
+
+  <!-- LER -->
+  <section class="view" id="v-ler">
+    <h2 class="sec">Escolhe o tema</h2>
+    <div class="chips" id="chipsLer"></div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Procurar uma palavra..." aria-label="Procurar">
+      <button class="btn lilac" id="hidePt" type="button">Testar-me</button>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <!-- CARTÕES -->
+  <section class="view" id="v-cartoes">
+    <h2 class="sec">Cartões: toca para virar</h2>
+    <div class="chips" id="chipsCards"></div>
+    <label class="switch"><input type="checkbox" id="onlyMissing"> Só as que ainda não sei</label>
+    <div id="cardsBox"></div>
+  </section>
+
+  <!-- TESTE -->
+  <section class="view" id="v-teste">
+    <h2 class="sec">Mini teste de 10 perguntas</h2>
+    <div class="chips" id="chipsQuiz"></div>
+    <div id="quizBox"></div>
+  </section>
+</div>
+
+<nav class="tabs">
+  <div class="in">
+    <button class="on" data-v="resumo" type="button"><span class="ic">📒</span>Resumo</button>
+    <button data-v="perguntas" type="button"><span class="ic">💭</span>Perguntas</button>
+    <button data-v="ler" type="button"><span class="ic">📖</span>Palavras</button>
+    <button data-v="cartoes" type="button"><span class="ic">💌</span>Cartões</button>
+    <button data-v="teste" type="button"><span class="ic">🎀</span>Teste</button>
+  </div>
+</nav>
+
+<script src="data.js"></script>
+<script src="md.js"></script>
+<script>
+/* ---------- markdown simples ---------- */
+const escH = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const inl = s => escH(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
+function mdToHtml(src){
+  const lines = src.split('\n'); let out = '', i = 0;
+  while (i < lines.length) {
+    const l = lines[i];
+    if (/^\s*$/.test(l) || /^---+\s*$/.test(l)) { i++; continue; }
+    let m;
+    if ((m = l.match(/^(#{1,3})\s+(.*)/))) { const n = m[1].length; out += '<h' + n + ' data-h="' + n + '">' + inl(m[2]) + '</h' + n + '>'; i++; continue; }
+    if (/^\|/.test(l)) {
+      const rows = []; while (i < lines.length && /^\|/.test(lines[i])) { rows.push(lines[i]); i++; }
+      const cells = r => r.replace(/^\||\|\s*$/g,'').split('|').map(c => c.trim());
+      out += '<table><thead><tr>' + cells(rows[0]).map(c => '<th>' + inl(c) + '</th>').join('') + '</tr></thead><tbody>';
+      rows.slice(1).filter(r => !/^\|[\s:|-]+\|?\s*$/.test(r)).forEach(r => { out += '<tr>' + cells(r).map(c => '<td>' + inl(c) + '</td>').join('') + '</tr>'; });
+      out += '</tbody></table>'; continue;
+    }
+    if (/^\s*[-*]\s+/.test(l)) {
+      out += '<ul>'; while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) { out += '<li>' + inl(lines[i].replace(/^\s*[-*]\s+/,'')) + '</li>'; i++; } out += '</ul>'; continue;
+    }
+    const para = []; while (i < lines.length && lines[i].trim() && !/^(#|\||---|\s*[-*]\s)/.test(lines[i])) { para.push(lines[i].trim()); i++; }
+    out += '<p>' + inl(para.join(' ')) + '</p>';
+  }
+  return out;
+}
+</script>
+<script>
+const META = [
+ ["👋","Saudações"],["🌎","Países e nacionalidades"],["👗","Roupa"],["👜","Acessórios e calçado"],
+ ["🏠","Partes da casa"],["🍳","Cozinha"],["🍽️","Mesa e utensílios"],["🛋️","Sala de estar"],
+ ["🛏️","Quarto"],["🛁","Casa de banho"],["💼","Profissões"],["🛒","Compras e alimentos"],
+ ["🍝","Restaurante"],["☀️","Tempo e estações"],["⏰","Números e horas"],["📅","Dias e meses"],
+ ["👨‍👩‍👧","Família"],["💁‍♀️","Aparência física"],["💗","Carácter"],["📚","Aula e estudo"],
+ ["🪥","Rotina diária"],["🎭","Lazer e espetáculos"]
+];
+const T = TOPICS.map(([_, body], i) => ({
+  id: i, emoji: (META[i]||["📝"])[0], name: (META[i]||["",_])[1],
+  words: body.trim().split('\n').flatMap(l => l.split(' · ')).map(l => {
+    const [es, pt] = l.split(' = '); return {es: es.trim(), pt: (pt||'').trim(), key: i + '|' + es.trim()};
+  }).filter(w => w.es && w.pt)
+}));
+const ALL = T.flatMap(t => t.words);
+
+// memória local (pode não existir)
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+let known = store.get('es-known', {});
+
+const $ = s => document.querySelector(s);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// contagem decrescente para o teste
+(function(){
+  const target = new Date(2026, 11, 16, 10, 0, 0);
+  function tick(){
+    const ms = target - new Date();
+    const txt = $('#countTxt');
+    if (ms <= 0) { txt.innerHTML = 'Boa sorte no teste, <b>vais arrasar</b>'; return; }
+    const h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000);
+    if (h > 48) { txt.textContent = 'Vais arrasar no teste'; return; }
+    txt.innerHTML = 'Faltam <b>' + h + 'h ' + m + 'min</b> para o teste';
+  }
+  tick(); setInterval(tick, 30000);
+})();
+
+// separadores
+document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('nav.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + b.dataset.v));
+  window.scrollTo({top: 0});
+}));
+
+function chips(box, includeAll, current, onPick){
+  box.innerHTML = '';
+  const opts = (includeAll ? [{id: -1, emoji: '✿', name: 'Tudo'}] : []).concat(T);
+  opts.forEach(t => {
+    const c = el('button', 'chip' + (t.id === current ? ' on' : ''), t.emoji + ' ' + t.name);
+    c.type = 'button';
+    c.addEventListener('click', () => { box.querySelectorAll('.chip').forEach(x => x.classList.remove('on')); c.classList.add('on'); onPick(t.id); });
+    box.appendChild(c);
+  });
+}
+const wordsOf = id => id === -1 ? ALL : T[id].words;
+
+/* ---------- RESUMO ---------- */
+(function(){
+  const box = $('#resumoBox');
+  const parts = RESUMO.split(/\n(?=## )/);
+  const jump = $('#jump');
+  jump.appendChild(new Option('Ir para o tema...', ''));
+  parts.forEach((p, i) => {
+    const d = el('div', 'md'); d.id = 'r' + i; d.innerHTML = mdToHtml(p); box.appendChild(d);
+    const h = p.match(/^##\s+(.*)/m);
+    if (h && i > 0) jump.appendChild(new Option(h[1].replace(/\*/g,''), 'r' + i));
+  });
+  jump.addEventListener('change', () => { const t = document.getElementById(jump.value); if (t) t.scrollIntoView({behavior: 'smooth', block: 'start'}); jump.value = ''; });
+})();
+
+/* ---------- PERGUNTAS ---------- */
+(function(){
+  const secs = []; let cur = null, q = null, tips = [];
+  let inTips = false;
+  PERGUNTAS.split('\n').forEach(line => {
+    let m;
+    if ((m = line.match(/^##\s+(.*)/))) {
+      inTips = /erros frequentes/i.test(m[1]);
+      if (inTips || /^nota/i.test(m[1])) { cur = null; return; }
+      cur = {name: m[1].replace(/\s*\(.*?\)\s*$/, ''), qs: []}; secs.push(cur); q = null; return;
+    }
+    if (inTips && (m = line.match(/^\s*-\s+(.*)/))) { tips.push(m[1]); return; }
+    if (!cur) return;
+    if ((m = line.match(/^(\d+)\.\s+(.*)/))) { q = {n: m[1], q: m[2], a: []}; cur.qs.push(q); return; }
+    if (q && line.trim() && !/^---/.test(line)) q.a.push(line.trim());
+  });
+  let pick = -1;
+  function render(){
+    const box = $('#qaBox'); box.innerHTML = '';
+    if (pick === -1 && tips.length) {
+      const t = el('div', 'tips'); t.innerHTML = '<h3>💡 Erros a evitar</h3><ul>' + tips.map(x => '<li>' + inl(x) + '</li>').join('') + '</ul>';
+      box.appendChild(t);
+    }
+    (pick === -1 ? secs : [secs[pick]]).forEach(s => {
+      box.appendChild(el('h2', 'sec', s.name));
+      s.qs.forEach(x => {
+        const c = el('div', 'qa');
+        c.innerHTML = '<span class="n">' + x.n + '.</span><span class="qt">' + inl(x.q) + '</span><span class="hint">Toca para ver a resposta</span><div class="ans">' + x.a.map(inl).join('<br>') + '</div>';
+        c.addEventListener('click', () => c.classList.toggle('open'));
+        box.appendChild(c);
+      });
+    });
+  }
+  const cb = $('#chipsQa');
+  const all = el('button', 'chip on', '✿ Tudo'); all.type = 'button'; cb.appendChild(all);
+  const btns = [all];
+  secs.forEach((s, i) => { const b = el('button', 'chip', s.name); b.type = 'button'; cb.appendChild(b); btns.push(b); b.addEventListener('click', () => { btns.forEach(x => x.classList.remove('on')); b.classList.add('on'); pick = i; render(); }); });
+  all.addEventListener('click', () => { btns.forEach(x => x.classList.remove('on')); all.classList.add('on'); pick = -1; render(); });
+  render();
+})();
+
+/* ---------- LER ---------- */
+let lerTopic = -1;
+function renderList(){
+  const term = $('#q').value.trim().toLowerCase();
+  const box = $('#list'); box.innerHTML = '';
+  let shown = 0;
+  (lerTopic === -1 ? T : [T[lerTopic]]).forEach(t => {
+    const ws = t.words.filter(w => !term || (w.es + ' ' + w.pt).toLowerCase().includes(term));
+    if (!ws.length) return;
+    const card = el('div', 'topic');
+    card.appendChild(el('h3', null, t.emoji + '  ' + t.name));
+    const ul = el('ul');
+    ws.forEach(w => {
+      const li = el('li');
+      li.append(el('span', 'es', w.es), el('span', 'pt', w.pt));
+      li.addEventListener('click', () => li.classList.toggle('show'));
+      ul.appendChild(li); shown++;
+    });
+    card.appendChild(ul); box.appendChild(card);
+  });
+  if (!shown) box.appendChild(el('p', 'empty', 'Não encontrei nada. Tenta outra palavra.'));
+}
+chips($('#chipsLer'), true, -1, id => { lerTopic = id; renderList(); });
+$('#q').addEventListener('input', renderList);
+$('#hidePt').addEventListener('click', () => {
+  const on = document.body.classList.toggle('quiz-me');
+  $('#hidePt').textContent = on ? 'Mostrar tudo' : 'Testar-me';
+  if (on) document.querySelectorAll('.topic li.show').forEach(li => li.classList.remove('show'));
+});
+renderList();
+
+/* ---------- CARTÕES ---------- */
+let cardTopic = 0, deck = [], pos = 0;
+function buildDeck(){
+  let ws = wordsOf(cardTopic);
+  if ($('#onlyMissing').checked) ws = ws.filter(w => !known[w.key]);
+  deck = shuffle(ws); pos = 0; renderCard();
+}
+function renderCard(){
+  const box = $('#cardsBox'); box.innerHTML = '';
+  const total = wordsOf(cardTopic).length;
+  const k = wordsOf(cardTopic).filter(w => known[w.key]).length;
+  const bar = el('div', 'progress'); const fill = el('i'); fill.style.width = (total ? k / total * 100 : 0) + '%'; bar.appendChild(fill);
+  const meta = el('div', 'meta'); meta.append(el('span', null, 'Já sei ' + k + ' de ' + total), el('span', null, deck.length ? (Math.min(pos + 1, deck.length) + ' / ' + deck.length) : ''));
+  box.append(bar, meta);
+
+  if (pos >= deck.length) {
+    const d = el('div', 'done');
+    d.append(el('div', 'big', k === total ? '🏆' : '🌸'),
+      el('h3', null, deck.length ? 'Acabaste este baralho!' : 'Já sabes todas deste tema!'),
+      el('p', null, k === total ? 'Sabes este tema todo. Escolhe outro.' : 'Volta a passar, de preferência só as que ainda não sabes.'));
+    const again = el('button', 'btn main full', 'Outra vez'); again.type = 'button';
+    again.addEventListener('click', buildDeck);
+    d.appendChild(again); box.appendChild(d); return;
+  }
+  const w = deck[pos];
+  const area = el('div', 'card-area');
+  const flip = el('div', 'flip');
+  const f = el('div', 'face front'); f.append(el('div', 'word', w.es), el('small', null, 'em espanhol · toca para ver'));
+  const b = el('div', 'face back'); b.append(el('div', 'word', w.pt), el('small', null, w.es));
+  flip.append(f, b); flip.addEventListener('click', () => flip.classList.toggle('turned'));
+  area.appendChild(flip); box.appendChild(area);
+  const row = el('div', 'row');
+  const no = el('button', 'btn no full', 'Ainda não'); no.type = 'button';
+  const yes = el('button', 'btn yes full', 'Já sei'); yes.type = 'button';
+  no.addEventListener('click', () => { delete known[w.key]; store.set('es-known', known); pos++; renderCard(); });
+  yes.addEventListener('click', () => { known[w.key] = 1; store.set('es-known', known); pos++; renderCard(); });
+  row.append(no, yes); box.appendChild(row);
+}
+chips($('#chipsCards'), true, 0, id => { cardTopic = id; buildDeck(); });
+$('#onlyMissing').addEventListener('change', buildDeck);
+buildDeck();
+
+/* ---------- TESTE ---------- */
+let quizTopic = -1, qs = [], qi = 0, score = 0, misses = [];
+function startQuiz(){
+  const pool = wordsOf(quizTopic);
+  qs = shuffle(pool).slice(0, Math.min(10, pool.length)).map(w => {
+    const toPt = Math.random() < 0.6;
+    const same = (quizTopic === -1 ? T[+w.key.split('|')[0]].words : pool).filter(x => x !== w);
+    const others = shuffle(same.length >= 3 ? same : ALL.filter(x => x !== w));
+    const wrong = []; const seen = new Set([toPt ? w.pt : w.es]);
+    for (const o of others) { const v = toPt ? o.pt : o.es; if (!seen.has(v)) { seen.add(v); wrong.push(v); } if (wrong.length === 3) break; }
+    return { w, toPt, ask: toPt ? w.es : w.pt, right: toPt ? w.pt : w.es, opts: shuffle([toPt ? w.pt : w.es].concat(wrong)) };
+  });
+  qi = 0; score = 0; misses = []; renderQ();
+}
+function quizIntro(){
+  const box = $('#quizBox'); box.innerHTML = '';
+  const d = el('div', 'done');
+  d.append(el('div', 'big', '🎀'), el('h3', null, 'Pronta?'), el('p', null, 'Escolhe um tema em cima (ou Tudo) e responde a 10 perguntas rápidas.'));
+  const go = el('button', 'btn main full', 'Começar'); go.type = 'button'; go.addEventListener('click', startQuiz);
+  d.appendChild(go); box.appendChild(d);
+}
+function renderQ(){
+  const box = $('#quizBox'); box.innerHTML = '';
+  if (qi >= qs.length) {
+    const d = el('div', 'done');
+    const pct = score / qs.length;
+    d.append(el('div', 'big', pct === 1 ? '🏆' : pct >= .7 ? '🌸' : '💪'),
+      el('h3', null, score + ' em ' + qs.length + (pct === 1 ? ', perfeito!' : pct >= .7 ? ', muito bem!' : ', bora treinar mais um bocadinho')));
+    if (misses.length) {
+      d.appendChild(el('p', null, 'Revê estas:'));
+      const m = el('div', 'miss');
+      misses.forEach(w => { const r = el('div'); r.append(el('b', null, w.es), el('span', null, w.pt)); m.appendChild(r); });
+      d.appendChild(m);
+    }
+    const again = el('button', 'btn main full', 'Fazer outro teste'); again.type = 'button'; again.addEventListener('click', startQuiz);
+    d.appendChild(again); box.appendChild(d); return;
+  }
+  const q = qs[qi];
+  const bar = el('div', 'progress'); const fill = el('i'); fill.style.width = (qi / qs.length * 100) + '%'; bar.appendChild(fill);
+  const meta = el('div', 'meta'); meta.append(el('span', null, 'Pergunta ' + (qi + 1) + ' de ' + qs.length), el('span', null, 'Certas: ' + score));
+  const card = el('div', 'q');
+  card.append(el('div', 'ask', q.toPt ? 'O que quer dizer em português?' : 'Como se diz em espanhol?'), el('div', 'word', q.ask));
+  const btns = q.opts.map(o => { const b = el('button', 'opt', o); b.type = 'button'; return b; });
+  btns.forEach(b => b.addEventListener('click', () => {
+    const ok = b.textContent === q.right;
+    btns.forEach(x => { x.disabled = true; if (x.textContent === q.right) x.classList.add('right'); });
+    if (ok) score++; else { b.classList.add('wrong'); misses.push(q.w); }
+    const next = el('button', 'btn main full', qi + 1 < qs.length ? 'Seguinte' : 'Ver resultado'); next.type = 'button';
+    next.style.marginTop = '10px';
+    next.addEventListener('click', () => { qi++; renderQ(); window.scrollTo({top: 0}); });
+    card.appendChild(next);
+  }));
+  btns.forEach(b => card.appendChild(b));
+  box.append(bar, meta, card);
+}
+chips($('#chipsQuiz'), true, -1, id => { quizTopic = id; quizIntro(); });
+quizIntro();
+</script>
+</body>
+</html>
