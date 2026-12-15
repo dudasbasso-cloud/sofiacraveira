@@ -64,7 +64,7 @@ b,strong{font-weight:700}
 
 /* topo das páginas */
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;margin:0 -16px;padding:12px 16px calc(10px);background:rgba(194,80,127,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.back{border:0;background:#fff;color:var(--p1);border-radius:999px;padding:9px 15px 9px 12px;font:inherit;font-weight:700;cursor:pointer;flex:0 0 auto}
+.voltar{border:0;background:#fff;color:var(--p1);border-radius:999px;padding:9px 15px 9px 12px;font:inherit;font-weight:700;cursor:pointer;flex:0 0 auto}
 .top .tl{font-family:"Dancing Script",cursive;font-size:26px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 h2.sec{font-size:14px;font-weight:600;color:var(--soft);margin:16px 0 10px}
 
@@ -204,7 +204,7 @@ body.quiz-me .topic li.show .pt{color:var(--soft);background:none}
 
   <!-- RESUMO -->
   <section class="view" id="v-resumo">
-    <div class="top"><button class="back" type="button" data-go="home">‹ Início</button><span class="tl">Resumo</span></div>
+    <div class="top"><button class="voltar" type="button" data-go="home">‹ Início</button><span class="tl">Resumo</span></div>
     <h2 class="sec">Resumo da matéria</h2>
     <select class="jump" id="jump" aria-label="Ir para o tema"></select>
     <div id="resumoBox"></div>
@@ -212,7 +212,7 @@ body.quiz-me .topic li.show .pt{color:var(--soft);background:none}
 
   <!-- PERGUNTAS -->
   <section class="view" id="v-perguntas">
-    <div class="top"><button class="back" type="button" data-go="home">‹ Início</button><span class="tl">Perguntas para o teste</span></div>
+    <div class="top"><button class="voltar" type="button" data-go="home">‹ Início</button><span class="tl">Perguntas para o teste</span></div>
     <h2 class="sec">Perguntas prováveis: toca para ver a resposta</h2>
     <div class="chips" id="chipsQa"></div>
     <div id="qaBox"></div>
@@ -220,7 +220,7 @@ body.quiz-me .topic li.show .pt{color:var(--soft);background:none}
 
   <!-- LER -->
   <section class="view" id="v-ler">
-    <div class="top"><button class="back" type="button" data-go="home">‹ Início</button><span class="tl">Palavras</span></div>
+    <div class="top"><button class="voltar" type="button" data-go="home">‹ Início</button><span class="tl">Palavras</span></div>
     <h2 class="sec">Escolhe o tema</h2>
     <div class="chips" id="chipsLer"></div>
     <div class="tools">
@@ -232,7 +232,7 @@ body.quiz-me .topic li.show .pt{color:var(--soft);background:none}
 
   <!-- CARTÕES -->
   <section class="view" id="v-cartoes">
-    <div class="top"><button class="back" type="button" data-go="home">‹ Início</button><span class="tl">Cartões</span></div>
+    <div class="top"><button class="voltar" type="button" data-go="home">‹ Início</button><span class="tl">Cartões</span></div>
     <h2 class="sec">Cartões: toca para virar</h2>
     <div class="chips" id="chipsCards"></div>
     <label class="switch"><input type="checkbox" id="onlyMissing"> Só as que ainda não sei</label>
@@ -241,7 +241,7 @@ body.quiz-me .topic li.show .pt{color:var(--soft);background:none}
 
   <!-- TESTE -->
   <section class="view" id="v-teste">
-    <div class="top"><button class="back" type="button" data-go="home">‹ Início</button><span class="tl">Mini teste</span></div>
+    <div class="top"><button class="voltar" type="button" data-go="home">‹ Início</button><span class="tl">Mini teste</span></div>
     <h2 class="sec">Mini teste de 10 perguntas</h2>
     <div class="chips" id="chipsQuiz"></div>
     <div id="quizBox"></div>
