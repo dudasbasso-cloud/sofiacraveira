@@ -209,6 +209,40 @@ button{touch-action:manipulation}
 .view.on{display:block}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* computador */
+@media (min-width:900px){
+  .wrap{max-width:1120px;padding:0 32px}
+  .top{margin:0 -32px;padding:14px 32px}
+  .hero{padding:44px 4px 10px;max-width:720px}
+  .hero .d1{right:-380px;top:30px;width:150px}
+  .hero .d2{right:-240px;top:130px;width:60px;display:block}
+  .hello{font-size:64px}
+  .sub{max-width:none;font-size:18px}
+  .prog{max-width:520px}
+  .pick{font-size:36px;margin-top:34px}
+  .pick-sub,.dots{display:none}
+  .deck{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;overflow:visible;margin:0;padding:14px 0 10px}
+  .tile{min-height:340px;max-width:none;padding:24px 20px;transition:transform .2s,box-shadow .2s}
+  .tile:hover{transform:translateY(-6px);box-shadow:0 24px 44px -18px rgba(90,20,50,.6)}
+  .tile .tt{font-size:32px}
+  .quote{font-size:28px;margin-top:30px}
+  #resumoBox,#qaBox{columns:2;column-gap:22px}
+  #resumoBox .md,#qaBox .qa{break-inside:avoid;margin-top:0;display:inline-block;width:100%}
+  #resumoBox .md:first-child{column-span:all;display:block}
+  #qaBox .tips,#qaBox h2.sec{column-span:all;display:block}
+  #qaBox .qa{margin:0 0 14px}
+  #list{columns:3;column-gap:20px}
+  #list .topic{break-inside:avoid;display:inline-block;width:100%;margin:0 0 20px}
+  #v-cartoes>#cardsBox,#v-teste>#quizBox{max-width:620px;margin:0 auto}
+  .flip{height:320px}
+  .face .word{font-size:36px}
+  .jump{max-width:420px}
+  .tools{max-width:620px}
+  .kbd{display:block}
+}
+.kbd{display:none;text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
+.kbd b{display:inline-block;background:rgba(255,255,255,.22);border-radius:7px;padding:1px 8px;margin:0 2px;color:#fff}
 </style>
 </head>
 <body>
@@ -271,6 +305,7 @@ button{touch-action:manipulation}
     <div class="chips" id="chipsCards"></div>
     <label class="switch"><input type="checkbox" id="onlyMissing"> Só as que ainda não sei</label>
     <div id="cardsBox"></div>
+    <p class="kbd">No computador: <b>espaço</b> vira · <b>→</b> já sei · <b>←</b> ainda não</p>
   </section>
 
   <!-- TESTE -->
@@ -392,6 +427,16 @@ openView(location.hash.slice(1) || 'home');
   }
   deck.addEventListener('scroll', upd, {passive: true}); upd();
 })();
+
+// atalhos de teclado no computador (cartões)
+document.addEventListener('keydown', e => {
+  const v = document.getElementById('v-cartoes');
+  if (!v.classList.contains('on') || e.target.matches('input,select,textarea')) return;
+  const btn = re => [...v.querySelectorAll('button')].find(b => re.test(b.textContent));
+  if (e.key === ' ') { e.preventDefault(); v.querySelector('.flip')?.click(); }
+  else if (e.key === 'ArrowRight') btn(/já sei/i)?.click();
+  else if (e.key === 'ArrowLeft') btn(/ainda não/i)?.click();
+});
 
 function chips(box, includeAll, current, onPick){
   box.innerHTML = '';
