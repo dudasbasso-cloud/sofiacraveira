@@ -430,7 +430,7 @@ openView(location.hash.slice(1) || 'home');
 // atalhos de teclado no computador (cartões)
 document.addEventListener('keydown', e => {
   const v = document.getElementById('v-cartoes');
-  if (!v.classList.contains('on') || e.target.matches('input,select,textarea')) return;
+  if (!v.classList.contains('on') || (e.target.matches && e.target.matches('input,select,textarea'))) return;
   const btn = re => [...v.querySelectorAll('button')].find(b => re.test(b.textContent));
   if (e.key === ' ') { e.preventDefault(); v.querySelector('.flip')?.click(); }
   else if (e.key === 'ArrowRight') btn(/já sei/i)?.click();
