@@ -7,10 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Espanhol">
+<meta name="apple-mobile-web-app-title" content="Turismo">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>Espanhol da Sofia</title>
+<title>Turismo da Sofia</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -242,6 +242,14 @@ button{touch-action:manipulation}
 }
 .kbd{display:none;text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
 .kbd b{display:inline-block;background:rgba(255,255,255,.22);border-radius:7px;padding:1px 8px;margin:0 2px;color:#fff}
+
+/* conceitos: explicações longas */
+.topic li{grid-template-columns:2fr 3fr}
+.flip{height:340px}
+.front .word{font-size:26px}
+.back .word{font-size:17px;line-height:1.45;font-weight:600}
+.q .word{font-size:20px;line-height:1.4}
+.opt{font-weight:600;line-height:1.4}
 </style>
 </head>
 <body>
@@ -251,22 +259,22 @@ button{touch-action:manipulation}
   <header class="hero">
     <svg class="deco d1" viewBox="0 0 100 100" aria-hidden="true"><g fill="#ffd3e2"><circle cx="50" cy="26" r="17"/><circle cx="74" cy="44" r="17"/><circle cx="65" cy="72" r="17"/><circle cx="35" cy="72" r="17"/><circle cx="26" cy="44" r="17"/></g><circle cx="50" cy="52" r="11" fill="#fff"/></svg>
     <svg class="deco d2" viewBox="0 0 100 100" aria-hidden="true"><g fill="#fff" opacity=".85"><circle cx="50" cy="26" r="17"/><circle cx="74" cy="44" r="17"/><circle cx="65" cy="72" r="17"/><circle cx="35" cy="72" r="17"/><circle cx="26" cy="44" r="17"/></g><circle cx="50" cy="52" r="11" fill="#f6a9c3"/></svg>
-    <p class="hello">¡Hola,<br>Sofia Craveira!</p>
-    <p class="sub">O teu cantinho para o teste de espanhol.</p>
+    <p class="hello">Olá,<br>Sofia Craveira!</p>
+    <p class="sub">O teu cantinho para o teste de Introdução ao Turismo.</p>
     <span class="count" id="count">🌷 <span id="countTxt">Vais arrasar no teste</span></span>
-    <div class="prog"><div class="t"><span>Palavras que já sabes</span><span id="progTxt"><b>0</b> de 0</span></div><div class="bar"><i id="progBar"></i></div></div>
+    <div class="prog"><div class="t"><span>Conceitos que já sabes</span><span id="progTxt"><b>0</b> de 0</span></div><div class="bar"><i id="progBar"></i></div></div>
   </header>
   <p class="pick">Escolhe por onde começar</p>
   <p class="pick-sub">Desliza para o lado ›</p>
   <div class="deck" id="deck">
     <button class="tile" data-go="resumo" type="button"><span class="num">Passo 1</span><span class="emo">📒</span><span class="tt">Resumo</span><span class="ds">Toda a matéria explicada, tema a tema.</span><span class="go">Abrir ›</span></button>
-    <button class="tile" data-go="ler" type="button"><span class="num">Passo 2</span><span class="emo">📖</span><span class="tt">Palavras</span><span class="ds">As 525 palavras com tradução. Esconde o português para te testares.</span><span class="go">Abrir ›</span></button>
+    <button class="tile" data-go="ler" type="button"><span class="num">Passo 2</span><span class="emo">📖</span><span class="tt">Conceitos</span><span class="ds">Os 79 conceitos com a explicação. Esconde as explicações para te testares.</span><span class="go">Abrir ›</span></button>
     <button class="tile" data-go="cartoes" type="button"><span class="num">Passo 3</span><span class="emo">💌</span><span class="tt">Cartões</span><span class="ds">Vira o cartão e marca as que já sabes.</span><span class="go">Abrir ›</span></button>
     <button class="tile" data-go="teste" type="button"><span class="num">Passo 4</span><span class="emo">🎀</span><span class="tt">Mini teste</span><span class="ds">10 perguntas de escolha múltipla, com nota no fim.</span><span class="go">Abrir ›</span></button>
-    <button class="tile star" data-go="perguntas" type="button"><span class="num">Passo 5 · o mais importante</span><span class="emo">💭</span><span class="tt">Perguntas para o teste</span><span class="ds">210 perguntas como as do teste. Toca para ver a resposta.</span><span class="go">Abrir ›</span></button>
+    <button class="tile star" data-go="perguntas" type="button"><span class="num">Passo 5 · o mais importante</span><span class="emo">💭</span><span class="tt">Perguntas para o teste</span><span class="ds">58 perguntas como as do teste. Toca para ver a resposta.</span><span class="go">Abrir ›</span></button>
   </div>
   <div class="dots" id="dots"></div>
-  <p class="quote" id="quote">¡Tú puedes con todo!</p>
+  <p class="quote" id="quote">Tu consegues tudo!</p>
   </section>
 
   <!-- RESUMO -->
@@ -287,11 +295,11 @@ button{touch-action:manipulation}
 
   <!-- LER -->
   <section class="view" id="v-ler">
-    <div class="top"><button class="voltar" type="button" data-go="home">‹ Início</button><span class="tl">Palavras</span></div>
+    <div class="top"><button class="voltar" type="button" data-go="home">‹ Início</button><span class="tl">Conceitos</span></div>
     <h2 class="sec">Escolhe o tema</h2>
     <div class="chips" id="chipsLer"></div>
     <div class="tools">
-      <input type="search" id="q" placeholder="Procurar uma palavra..." aria-label="Procurar">
+      <input type="search" id="q" placeholder="Procurar um conceito..." aria-label="Procurar">
       <button class="btn lilac" id="hidePt" type="button">Testar-me</button>
     </div>
     <div id="list"></div>
@@ -349,12 +357,9 @@ function mdToHtml(src){
 </script>
 <script>
 const META = [
- ["👋","Saudações"],["🌎","Países e nacionalidades"],["👗","Roupa"],["👜","Acessórios e calçado"],
- ["🏠","Partes da casa"],["🍳","Cozinha"],["🍽️","Mesa e utensílios"],["🛋️","Sala de estar"],
- ["🛏️","Quarto"],["🛁","Casa de banho"],["💼","Profissões"],["🛒","Compras e alimentos"],
- ["🍝","Restaurante"],["☀️","Tempo e estações"],["⏰","Números e horas"],["📅","Dias e meses"],
- ["👨‍👩‍👧","Família"],["💁‍♀️","Aparência física"],["💗","Carácter"],["📚","Aula e estudo"],
- ["🪥","Rotina diária"],["🎭","Lazer e espetáculos"]
+ ["🧳","Turista e viajante"],["🏖️","Massificação e nichos"],["🌱","Impactos e sustentabilidade"],
+ ["🏛️","Oferta, recursos e produtos"],["🎁","Características do produto"],["🏙️","Procura e turismo urbano"],
+ ["💡","Inovação e tradição"],["🇵🇹","Turismo em Portugal"]
 ];
 const T = TOPICS.map(([_, body], i) => ({
   id: i, emoji: (META[i]||["📝"])[0], name: (META[i]||["",_])[1],
@@ -369,7 +374,7 @@ const store = {
   get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 };
-let known = store.get('es-known', {});
+let known = store.get('tur-known', {});
 
 const $ = s => document.querySelector(s);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -377,14 +382,13 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 
 // contagem decrescente para o teste
 (function(){
-  const target = new Date(2026, 11, 16, 10, 0, 0);
   function tick(){
-    const ms = target - new Date();
-    const txt = $('#countTxt');
-    if (ms <= 0) { txt.innerHTML = 'Boa sorte no teste, <b>vais arrasar</b>'; return; }
-    const h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000);
-    if (h > 48) { txt.textContent = 'Vais arrasar no teste'; return; }
-    txt.innerHTML = 'Faltam <b>' + h + 'h ' + m + 'min</b> para o teste';
+    const now = new Date(), txt = $('#countTxt');
+    const d = Math.round((new Date(2026, 11, 18) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+    if (d === 1) txt.innerHTML = 'O teste é <b>amanhã</b>, vais arrasar';
+    else if (d === 0) txt.innerHTML = 'Hoje é o dia, <b>vais arrasar</b>';
+    else if (d > 1) txt.innerHTML = 'Faltam <b>' + d + ' dias</b> para o teste';
+    else txt.textContent = 'Vais arrasar no teste';
   }
   tick(); setInterval(tick, 30000);
 })();
@@ -399,7 +403,7 @@ function updProg(){
 updProg();
 document.addEventListener('click', () => setTimeout(updProg, 0));
 (function(){
-  const Q = ['¡Tú puedes con todo!','Poco a poco se llega lejos','Hoy es tu día, guapa','Respira, repasa y brilla','¡Vas a sacar un diez!'];
+  const Q = ['Tu consegues tudo!','Devagarinho chega-se longe','Hoje é o teu dia','Respira, revê e brilha','Vais arrasar no teste!'];
   document.getElementById('quote').textContent = Q[new Date().getDate() % Q.length];
 })();
 
@@ -562,15 +566,15 @@ function renderCard(){
   const w = deck[pos];
   const area = el('div', 'card-area');
   const flip = el('div', 'flip');
-  const f = el('div', 'face front'); f.append(el('div', 'word', w.es), el('small', null, 'em espanhol · toca para ver'));
+  const f = el('div', 'face front'); f.append(el('div', 'word', w.es), el('small', null, 'toca para ver a explicação'));
   const b = el('div', 'face back'); b.append(el('div', 'word', w.pt), el('small', null, w.es));
   flip.append(f, b); flip.addEventListener('click', () => flip.classList.toggle('turned'));
   area.appendChild(flip); box.appendChild(area);
   const row = el('div', 'row');
   const no = el('button', 'btn no full', 'Ainda não'); no.type = 'button';
   const yes = el('button', 'btn yes full', 'Já sei'); yes.type = 'button';
-  no.addEventListener('click', () => { delete known[w.key]; store.set('es-known', known); pos++; renderCard(); });
-  yes.addEventListener('click', () => { known[w.key] = 1; store.set('es-known', known); pos++; renderCard(); });
+  no.addEventListener('click', () => { delete known[w.key]; store.set('tur-known', known); pos++; renderCard(); });
+  yes.addEventListener('click', () => { known[w.key] = 1; store.set('tur-known', known); pos++; renderCard(); });
   row.append(no, yes); box.appendChild(row);
 }
 chips($('#chipsCards'), true, 0, id => { cardTopic = id; buildDeck(); });
@@ -618,7 +622,7 @@ function renderQ(){
   const bar = el('div', 'progress'); const fill = el('i'); fill.style.width = (qi / qs.length * 100) + '%'; bar.appendChild(fill);
   const meta = el('div', 'meta'); meta.append(el('span', null, 'Pergunta ' + (qi + 1) + ' de ' + qs.length), el('span', null, 'Certas: ' + score));
   const card = el('div', 'q');
-  card.append(el('div', 'ask', q.toPt ? 'O que quer dizer em português?' : 'Como se diz em espanhol?'), el('div', 'word', q.ask));
+  card.append(el('div', 'ask', q.toPt ? 'Qual é a explicação certa?' : 'A que conceito corresponde?'), el('div', 'word', q.ask));
   const btns = q.opts.map(o => { const b = el('button', 'opt', o); b.type = 'button'; return b; });
   btns.forEach(b => b.addEventListener('click', () => {
     const ok = b.textContent === q.right;
